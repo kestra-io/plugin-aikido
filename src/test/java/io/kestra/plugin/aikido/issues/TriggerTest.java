@@ -7,7 +7,7 @@ import io.kestra.core.junit.annotations.KestraTest;
 import io.kestra.core.models.property.Property;
 import io.kestra.core.runners.RunContextFactory;
 import io.kestra.core.utils.IdUtils;
-import io.kestra.core.utils.TestsUtils;
+import io.kestra.plugin.aikido.TriggerTestContexts;
 import io.kestra.plugin.aikido.AikidoWireMockStubs;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.Test;
@@ -47,7 +47,7 @@ class TriggerTest {
             """)));
 
         var trigger = trigger(wireMockRuntimeInfo, 50);
-        var ctx = TestsUtils.mockTrigger(runContextFactory, trigger);
+        var ctx = TriggerTestContexts.of(runContextFactory, trigger);
 
         var result = trigger.evaluate(ctx.getKey(), ctx.getValue());
 
@@ -85,7 +85,7 @@ class TriggerTest {
                 """)));
 
         var trigger = trigger(wireMockRuntimeInfo, 50);
-        var ctx = TestsUtils.mockTrigger(runContextFactory, trigger);
+        var ctx = TriggerTestContexts.of(runContextFactory, trigger);
 
         var firstPoll = trigger.evaluate(ctx.getKey(), ctx.getValue());
         assertThat("First poll must not fire", firstPoll.isPresent(), is(false));
@@ -118,7 +118,7 @@ class TriggerTest {
                 """)));
 
         var trigger = trigger(wireMockRuntimeInfo, 80);
-        var ctx = TestsUtils.mockTrigger(runContextFactory, trigger);
+        var ctx = TriggerTestContexts.of(runContextFactory, trigger);
 
         trigger.evaluate(ctx.getKey(), ctx.getValue());
         var secondPoll = trigger.evaluate(ctx.getKey(), ctx.getValue());
